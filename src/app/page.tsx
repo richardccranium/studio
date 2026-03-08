@@ -6,6 +6,7 @@ import { generateTopicAsciiArt } from "@/ai/flows/generate-topic-ascii-art-flow"
 import { analyzeWordEtymology } from "@/ai/flows/analyze-word-etymology-flow";
 import { analyzeWordMorphology } from "@/ai/flows/analyze-word-morphology-flow";
 import { generateWordSynonyms } from "@/ai/flows/generate-word-synonyms-flow";
+import { generateHekaEssence } from "@/ai/flows/generate-heka-essence-flow";
 import { WikiHeader } from "@/components/wiki/WikiHeader";
 import { WikiTerminal } from "@/components/wiki/WikiTerminal";
 import { WikiToolbar } from "@/components/wiki/WikiToolbar";
@@ -127,8 +128,7 @@ export default function Home() {
             result = await generateWordSynonyms({ word });
             break;
           case "heka":
-            // Simulated Heka logic as no flow exists specifically for it
-            result = { mystical: true };
+            result = await generateHekaEssence({ word });
             break;
         }
         setAnalysisState(prev => ({ ...prev, data: result, isLoading: false }));

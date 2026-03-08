@@ -90,16 +90,23 @@ export function WikiAnalysis({ word, type, data, isLoading, onClose }: WikiAnaly
                   </div>
                 )}
 
-                {type === 'heka' && (
-                  <div className="space-y-4">
+                {type === 'heka' && data && (
+                  <div className="space-y-6">
                     <div className="p-4 bg-purple-900/10 border border-purple-500/20 rounded-lg">
                       <p className="text-purple-300 text-sm italic font-light">
-                        "The resonance of {word} echoes through the hidden corridors of Heka..."
+                        "{data.resonance}"
                       </p>
                     </div>
-                    <p className="text-foreground/90 font-light leading-relaxed">
-                      In the mystical tradition, {word} represents a key signature in the vibrational tapestry of creation.
-                    </p>
+                    <div className="space-y-4">
+                      <div>
+                        <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Essence</span>
+                        <p className="text-foreground/90 font-light leading-relaxed">{data.essence}</p>
+                      </div>
+                      <div>
+                        <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Correspondence</span>
+                        <p className="text-primary font-medium">{data.correspondence}</p>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>

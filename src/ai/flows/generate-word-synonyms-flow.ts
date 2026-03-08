@@ -30,15 +30,7 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateWordSynonymsOutputSchema},
   prompt: `You are an expert lexicographer and thesaurus, specializing in providing synonyms and similar terms.
 
-Generate a list of synonyms and similar terms for the word "{{{word}}}".
-
-Provide your response exclusively in JSON format, matching the following structure:
-
-\`\`\`json
-{
-  "synonyms": ["term1", "term2", "term3"]
-}
-\`\`\``,
+Generate a list of synonyms and similar terms for the word "{{{word}}}".`,
 });
 
 const generateWordSynonymsFlow = ai.defineFlow(
@@ -49,6 +41,9 @@ const generateWordSynonymsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('No output received from the synonym prompt.');
+    }
+    return output;
   }
 );

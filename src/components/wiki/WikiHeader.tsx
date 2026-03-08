@@ -36,15 +36,28 @@ export function WikiHeader({ onSearch, onRandom, onToggleLibrary, onToggleHistor
           </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="relative flex-1 max-w-md w-full">
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search topic..."
-            className="bg-card/50 border-border/50 pl-10 h-10 ring-offset-background"
-          />
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        </form>
+        <div className="flex flex-col gap-2 flex-1 max-w-md w-full">
+          <form onSubmit={handleSubmit} className="relative w-full">
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search topic..."
+              className="bg-card/50 border-border/50 pl-10 h-10 ring-offset-background"
+            />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          </form>
+          <div className="flex flex-wrap gap-2">
+            {SUGGESTED_TOPICS.map(topic => (
+              <button
+                key={topic}
+                onClick={() => onSearch(topic)}
+                className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors border border-border/30 px-2 py-0.5 rounded-full"
+              >
+                {topic}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="flex items-center gap-2">
           <Button
