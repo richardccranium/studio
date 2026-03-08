@@ -33,7 +33,7 @@ const generateTopicAsciiArtPrompt = ai.definePrompt({
   prompt: `Generate unique, creative ASCII art for the following topic.
 The ASCII art should be visually distinctive and use only standard ASCII characters.
 Ensure the output is only the ASCII art, without any additional text or explanation.
-Make sure the art is well-formatted and fits within a typical terminal width (around 80 characters wide).
+Make sure the art is well-formatted and fits within a typical terminal width.
 
 Topic: {{{topic}}}`,
 });
@@ -44,8 +44,11 @@ const generateTopicAsciiArtFlow = ai.defineFlow(
     inputSchema: GenerateTopicAsciiArtInputSchema,
     outputSchema: GenerateTopicAsciiArtOutputSchema,
   },
-  async input => {
+  async (input) => {
     const {output} = await generateTopicAsciiArtPrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('No output received from the ASCII art prompt.');
+    }
+    return output;
   }
 );

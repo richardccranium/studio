@@ -24,7 +24,7 @@ export async function generateWordSynonyms(input: GenerateWordSynonymsInput): Pr
   return generateWordSynonymsFlow(input);
 }
 
-const prompt = ai.definePrompt({
+const generateWordSynonymsPrompt = ai.definePrompt({
   name: 'generateWordSynonymsPrompt',
   input: {schema: GenerateWordSynonymsInputSchema},
   output: {schema: GenerateWordSynonymsOutputSchema},
@@ -39,8 +39,8 @@ const generateWordSynonymsFlow = ai.defineFlow(
     inputSchema: GenerateWordSynonymsInputSchema,
     outputSchema: GenerateWordSynonymsOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
+  async (input) => {
+    const {output} = await generateWordSynonymsPrompt(input);
     if (!output) {
       throw new Error('No output received from the synonym prompt.');
     }

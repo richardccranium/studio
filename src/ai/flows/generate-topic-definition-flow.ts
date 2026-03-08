@@ -28,9 +28,9 @@ const generateTopicDefinitionPrompt = ai.definePrompt({
   name: 'generateTopicDefinitionPrompt',
   input: {schema: GenerateTopicDefinitionInputSchema},
   output: {schema: GenerateTopicDefinitionOutputSchema},
-  prompt: `You are an expert encyclopedist tasked with providing a concise and highly descriptive definition for a given topic. Your goal is to offer a comprehensive explanation that captures the essence and key aspects of the topic, suitable for someone looking to quickly understand a new concept.
+  prompt: `You are an expert encyclopedist tasked with providing a concise and highly descriptive definition for a given topic. Your goal is to offer a comprehensive explanation that captures the essence and key aspects of the topic.
 
-Provide a detailed and descriptive definition for the following topic: {{{topic}}}`,
+Topic: {{{topic}}}`,
 });
 
 const generateTopicDefinitionFlow = ai.defineFlow(
@@ -41,6 +41,9 @@ const generateTopicDefinitionFlow = ai.defineFlow(
   },
   async (input) => {
     const {output} = await generateTopicDefinitionPrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('No output received from the definition prompt.');
+    }
+    return output;
   }
 );
